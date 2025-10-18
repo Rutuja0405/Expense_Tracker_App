@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<!-- Navbar specific to intro page only -->
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: #0d6efd; color: white;">
+    <div>
+        <a href="{{ url_for('index') }}" style="color: white; font-size: 1.5rem; text-decoration: none; font-weight: bold;">
+            💰 Personal Finance Tracker
+        </a>
+    </div>
+    <div>
+        <a href="{{ url_for('login') }}" style="color: white; background: #198754; padding: 8px 18px; border-radius: 8px; text-decoration: none; margin-right: 10px;">
+            Login
+        </a>
+        <a href="{{ url_for('register') }}" style="color: white; background: #0cd3cc; padding: 8px 18px; border-radius: 8px; text-decoration: none;margin-right: 10px;">
+            Sign Up
+        </a>
+    </div>
+</nav>
+
+<!-- Main Intro Section -->
+<section style="max-width: 900px; margin: 80px auto; padding: 40px; text-align: center; background:#ccc; color: #f0f0f0; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+    <h1 style="font-size: 2.3rem; color: #0d6efd; margin-bottom: 20px;">Welcome to Personal Finance Tracker</h1>
+    <p style="color: #555; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px;">
+        Personal Finance Tracker is a comprehensive web application designed to help users efficiently manage their daily income and expenditures. 
+        The platform combines intuitive budget management with insightful visualizations, providing a complete solution for financial tracking.
+    </p>
+
+    <h2 style="color: #0d6efd; margin-bottom: 15px;">Key Features</h2>
+    <ul style="text-align: left; max-width: 650px; margin: 0 auto; color: #444; font-size: 1rem; line-height: 1.7;">
+        <li>Create a personal account to securely manage your finances (Sign Up / Log In).</li>
+        <li>Add detailed income and expense records, specifying category, amount, and date.</li>
+        <li>Review all transactions in an organized table, with options to edit or delete entries.</li>
+        <li>Access summary statistics including total income, total expenses, and current balance.</li>
+        <li>Visualize spending patterns through interactive charts powered by <strong>Chart.js</strong>.</li>
+        <li>Optionally, convert financial totals into different currencies using a reliable external API.</li>
+    </ul>
+
+    <div style="margin-top: 40px;">
+        <a href="{{ url_for('register') }}" 
+           style="background: #0d6efd; color: white; padding: 12px 25px; border-radius: 10px; text-decoration: none; margin-right: 10px;">
+           Get Started
+        </a>
+        <a href="{{ url_for('login') }}" 
+           style="background: #198754; color: white; padding: 12px 25px; border-radius: 10px; text-decoration: none;">
+           Login
+        </a>
+    </div>
+</section>
+
+
+{% endblock %}

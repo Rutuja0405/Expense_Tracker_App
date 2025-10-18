@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Currency Converter - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">Currency Converter</h1>
+
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <h2 class="card-title">Convert Your Balance</h2>
+    
+    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Your Current Balance (INR)</p>
+        <p style="font-size: 2rem; font-weight: 700; color: var(--primary-color);">₹{{ "%.2f"|format(balance) }}</p>
+    </div>
+    
+    <form method="GET" action="{{ url_for('convert_currency') }}">
+        <div class="form-group">
+            <label for="currency" class="form-label">Convert to Currency</label>
+            <select id="currency" name="currency" class="form-select" required>
+                <option value="">Select Currency</option>
+                <option value="USD" {% if currency == 'USD' %}selected{% endif %}>🇺🇸 US Dollar (USD)</option>
+                <option value="EUR" {% if currency == 'EUR' %}selected{% endif %}>🇪🇺 Euro (EUR)</option>
+                <option value="GBP" {% if currency == 'GBP' %}selected{% endif %}>🇬🇧 British Pound (GBP)</option>
+                <option value="JPY" {% if currency == 'JPY' %}selected{% endif %}>🇯🇵 Japanese Yen (JPY)</option>
+                <option value="AUD" {% if currency == 'AUD' %}selected{% endif %}>🇦🇺 Australian Dollar (AUD)</option>
+                <option value="CAD" {% if currency == 'CAD' %}selected{% endif %}>🇨🇦 Canadian Dollar (CAD)</option>
+                <option value="CHF" {% if currency == 'CHF' %}selected{% endif %}>🇨🇭 Swiss Franc (CHF)</option>
+                <option value="CNY" {% if currency == 'CNY' %}selected{% endif %}>🇨🇳 Chinese Yuan (CNY)</option>
+                <option value="AED" {% if currency == 'AED' %}selected{% endif %}>🇦🇪 UAE Dirham (AED)</option>
+                <option value="SGD" {% if currency == 'SGD' %}selected{% endif %}>🇸🇬 Singapore Dollar (SGD)</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Convert</button>
+    </form>
+    
+    {% if converted is not none %}
+    <div style="background: linear-gradient(135deg, var(--success-color), #34d399); padding: 2rem; border-radius: 1rem; margin-top: 2rem; color: white; text-align: center;">
+        <p style="font-size: 1rem; opacity: 0.9; margin-bottom: 0.5rem;">Converted Amount</p>
+        <p style="font-size: 2.5rem; font-weight: 700;">{{ currency }} {{ "%.2f"|format(converted) }}</p>
+        <p style="font-size: 0.875rem; opacity: 0.8; margin-top: 1rem;">
+            Exchange rate updated in real-time
+        </p>
+    </div>
+    {% endif %}
+    
+    <div style="margin-top: 2rem; padding: 1rem; background-color: var(--bg-secondary); border-radius: 0.5rem;">
+        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+            <strong>Note:</strong> Exchange rates are fetched in real-time from a free API. 
+            Rates may vary slightly from actual bank rates. This tool is for reference only.
+        </p>
+    </div>
+</div>
+{% endblock %}
